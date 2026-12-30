@@ -13,7 +13,7 @@ button small{display:block;font-weight:600;font-size:15px;margin-top:3px}.dos{ba
 button:focus-visible,input:focus-visible,.bot:focus-within{outline:4px solid #6be3ff;outline-offset:2px}
 .cara{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #ffd873;background:#2a0f4d;display:grid;place-items:center;font:700 26px Georgia,serif;color:#ffd873;flex:none}
 .fila{display:flex;align-items:center;gap:14px}.fila b{flex:1;font-size:21px;overflow-wrap:anywhere}.fila button{width:auto;font-size:15px;padding:10px 12px}
-#soy{background:#ffe100;font-size:28px;border:4px solid #fff}#soy small{font-size:17px}#avi{border-radius:18px;padding:20px 16px;text-align:center;background:rgba(0,0,0,.6);border:2px solid #8d86c4}#avi b{display:block;font-size:28px;line-height:1.15}#avi span{display:block;margin-top:8px}
+#avi{border-radius:18px;padding:20px 16px;text-align:center;background:rgba(0,0,0,.6);border:2px solid #8d86c4}#avi b{display:block;font-size:28px;line-height:1.15}#avi span{display:block;margin-top:8px}
 #avi.toca{background:#0a7d2c;border-color:#fff}#avi.toca b{font-size:38px}#avi.gano{background:#ffe100;color:#221400;border-color:#fff}
 #con{text-align:center;font-size:15px;color:#d9d4ff;margin:0}
 #cielo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}main{position:relative;z-index:1}body.men h1{display:none}
@@ -56,7 +56,6 @@ body.tv{padding:8px 12px}body.tv main{max-width:none}body.tv #men>:not(#viv):not
 <section id="men" hidden style="display:flex;flex-direction:column;gap:16px">
 <div class="fila"><span id="cm"></span><b id="yo"></b><button id="cam" class="chi">Cambiar</button></div>
 <div id="avi" role="status" aria-live="polite" hidden><b></b><span></span></div>
-<button id="soy" hidden>¡Fui yo!<small></small></button>
 <div id="viv"><div id="vt">¡Feliz Año Nuevo 2027, <i>familias!</i></div><div id="vp"><span id="vm">EN VIVO</span><span id="vd">MODO FÁCIL</span></div><div class="caja"><svg id="vn" viewBox="0 0 480 170" role="img" aria-label="Reloj en vivo"></svg></div><div id="vq"></div><p id="vs"></p><p id="vr"></p><p id="vf"></p><p id="vw"></p><p id="vc"></p><button id="gra" class="chi">Ver en grande</button></div>
 <button id="fie">Jugar con el botón rojo<small>Me anoto en la fila de la fiesta</small></button>
 <button id="lejos" class="dos">Jugar con mi celular<small>Desde la fiesta o desde lejos</small></button>
@@ -96,9 +95,9 @@ function red(sala,clave,escucho,alLlegar,alCambiar){
  return{mandar,revisar,vivos}}
 
 const $=i=>document.getElementById(i),leer=(k,d)=>{try{return JSON.parse(localStorage.getItem('reto-celu-'+k))??d}catch(e){return d}},guar=(k,v)=>{try{localStorage.setItem('reto-celu-'+k,JSON.stringify(v))}catch(e){}};
-const rk=(T,i)=>T.findIndex(p=>Math.abs(p[1]-1000)===Math.abs(T[i][1]-1000))+1,cent=(ms,v)=>{if(v&&ms>9000)ms=9000+(ms-9000)/3;const c=Math.max(0,Math.floor(ms/10+1e-6));return v?Math.min(c,1000):c},num=c=>(c/100).toFixed(2).replace('.',',');
+const rk=(T,i)=>T[i][3]||T.findIndex(p=>Math.abs(p[1]-1000)===Math.abs(T[i][1]-1000))+1,cent=(ms,v)=>{if(v&&ms>9000)ms=9000+(ms-9000)/3;const c=Math.max(0,Math.floor(ms/10+1e-6));return v?Math.min(c,1000):c},num=c=>(c/100).toFixed(2).replace('.',',');
 let yo=leer('yo',null),fot='',tur=leer('tur',null),pend=leer('pend',[]),E=null,vis=0,R=null,ulk='',ac,wl;
-const [sala,clave,premio]=location.hash.slice(1).split('.'),base=location.href.split(/[?#]/)[0]+'#'+sala+'.'+clave;
+const [sala,clave]=location.hash.slice(1).split('.'),base=location.href.split(/[?#]/)[0]+'#'+sala+'.'+clave;
 const nombre=()=>(yo.n+' '+yo.a).trim();
 function cara(en,f,n){const o=$(en);o.textContent='';let x;if(f){x=document.createElement('img');x.src=f;x.alt=''}else{x=document.createElement('span');x.textContent=(n||'?')[0]}x.className='cara';o.append(x)}
 function ver(m){document.body.classList.toggle('men',m==='men');$('reg').hidden=m!=='reg';$('men').hidden=m!=='men';if(m==='reg'){$('no').value=yo?yo.n:'';$('ap').value=yo?yo.a:'';fot=yo?yo.f:'';foto()}else pintar()}
@@ -113,9 +112,8 @@ function son(f,d,w=0){try{ac=ac||new(window.AudioContext||webkitAudioContext)();
 async function despierto(){try{if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}catch(e){}}
 const enL=()=>Date.now()-vis<50000;
 $('fie').onclick=()=>{son(700,.05);despierto();tur={k:azar(),t:Date.now()};guar('tur',tur);anotarme();mandarFoto();pintar();scrollTo(0,0)};
-function anotarme(){if(tur.g)return R.mandar('p',{a:'soyyo',k:tur.k,g:tur.g,n:nombre()});R.mandar('p',{a:'jugar',k:tur.k,n:nombre()})}
+function anotarme(){R.mandar('p',{a:'jugar',k:tur.k,n:nombre()})}
 function mandarFoto(){if(yo.f)R.mandar('p',{a:'foto',n:nombre(),f:yo.f})}
-$('soy').onclick=()=>{if(!E||!E.g||E.g.g!==premio)return;son(700,.05);tur={k:azar(),g:E.g.g,t:Date.now()};guar('tur',tur);anotarme();mandarFoto();pintar();scrollTo(0,0)};
 $('sal').onclick=()=>{R.mandar('p',{a:'salir',k:tur.k});tur=null;guar('tur',tur);pintar()};
 $('inv').onclick=async()=>{const t='Jugá al Reto 10 segundos con nosotros: tocá el botón justo en 10:00 y tu tiempo sale en la pantalla de la fiesta. ';try{if(navigator.share)await navigator.share({text:t,url:base});else{await navigator.clipboard.writeText(t+base);$('inv').textContent='Enlace copiado: pegalo en WhatsApp'}}catch(e){}};
 function texto(){const M=['🥇','🥈','🥉'],bl=(T,t)=>T&&T.length?'\n*'+t+'*\n'+T.map((p,i)=>(M[rk(T,i)-1]||rk(T,i)+'°')+' '+p[0]+': '+num(p[1])+(p[2]?' 📱':'')).join('\n')+'\n':'';return'*Reto 10 segundos: '+(E.z?'resultado final':'así vamos')+'*\n'+bl(E.t,E.d?'Modo difícil':'Modo fácil')+bl(E.o,E.d?'Modo fácil':'Modo difícil')+'\n¡Feliz Año Nuevo 2027, familias!'}
@@ -124,19 +122,19 @@ function aviso(c,b,s){const a=$('avi');a.hidden=!b;a.className=c||'';a.children[
 function pintar(){if(!yo||$('men').hidden)return;$('yo').textContent=nombre();cara('cm',yo.f,yo.n);
  const on=enL()&&R.vivos();$('con').textContent=on?'Conectado con la pantalla. Se actualiza sola.':R.vivos()?'La pantalla de la fiesta está apagada o sin internet. Sigo buscando…':'Conectando…';
  let act=false,to=false;
- if(tur){const r=tur.r;if(r){if(r.x===2)aviso('','Ese tiempo ya tiene nombre','Podés jugar otra vez.');else if(r.x)aviso('','Se te pasó el turno','Anotate de nuevo cuando quieras.');else aviso(r.c===1000?'gano':'',r.c===1000?'¡10 CLAVADO!':'Hiciste '+num(r.c),'Puesto '+r.p+'°. Tu mejor tiempo: '+num(r.m)+'.')}
+ if(tur){const r=tur.r;if(r){if(r.x===3)aviso('','Hay desempate','Cuando termine podés volver a jugar.');else if(r.z)aviso('','Desempate: hiciste '+num(r.c),'Esperá a que tiren los demás.');else if(r.x)aviso('','Se te pasó el turno','Anotate de nuevo cuando quieras.');else aviso(r.c===1000?'gano':'',r.c===1000?'¡10 CLAVADO!':'Hiciste '+num(r.c),'Puesto '+r.p+'°. Tu mejor tiempo: '+num(r.m)+'.')}
   else{act=true;const i=E?E.q.findIndex(x=>x.k===tur.k):-1;
    if(E&&E.c&&E.c.k===tur.k){to=true;aviso('toca',E.r?'¡DALE!':'¡TE TOCA!',E.r?'Frenalo justo en 10:00':'Andá al botón rojo. Te espera unos segundos.')}
    else if(i>=0){aviso('',i?'Sos el '+(i+1)+'° en la fila':'¡Sos el próximo!',(i?'Antes: '+E.q[i-1].n+'. ':'Acercate al botón. ')+'Dejá esta pantalla abierta, te avisa sola.')}
-   else aviso('',tur.g?'Poniendo tu nombre…':'Anotándote…',on?'':'Esperando a la pantalla de la fiesta.')}}
+   else aviso('','Anotándote…',on?'':'Esperando a la pantalla de la fiesta.')}}
  else aviso();
+ const D=E&&E.D,md=D&&D.g.find(x=>x[0]===nombre()),tiro=md&&md[1]===null;if(D&&!act){if(tiro){aviso('toca','¡DESEMPATE!','Empataste. Tenés un solo tiro: elegí botón rojo o celular.');if(ulk!=='d'+D.r+E.t.length){ulk='d'+D.r+E.t.length;try{navigator.vibrate&&navigator.vibrate([300,120,300,120,500])}catch(e){}[784,1047,1319].forEach((f,i)=>son(f,.25,i*.2))}}else if(md)aviso('','Desempate: hiciste '+num(md[1]),'Esperá a que tiren los demás.');else aviso('','Hay desempate','Juegan: '+D.g.map(x=>x[0]).join(', ')+'.')}
  if(E&&E.z){const i=E.t.findIndex(p=>p[0]===nombre());aviso('gano','Resultado final',(i>=0?'Saliste '+rk(E.t,i)+'° con '+num(E.t[i][1])+'. ':'')+(E.t[0]?'Ganó '+E.t[0][0]+'.':''))}
  $('res').hidden=!E||!(E.t.length+(E.o||[]).length);
  if(to&&ulk!==tur.k){ulk=tur.k;try{navigator.vibrate&&navigator.vibrate([300,120,300,120,500])}catch(e){}[784,1047,1319].forEach((f,i)=>son(f,.25,i*.2))}
- const g=E&&E.g&&premio===E.g.g&&on&&!act&&!E.z;$('soy').hidden=!g;if(g)$('soy').children[0].textContent='Poner a '+nombre()+' en el '+num(E.g.c);
- $('fie').hidden=act;$('sal').hidden=!act||(E&&E.r&&to);$('lejos').hidden=act;$('fie').firstChild.textContent=tur&&tur.r?'Otra vez con el botón rojo':'Jugar con el botón rojo';
- vivo();const l=$('tl');l.textContent='';$('tt').textContent='Los mejores'+(E?E.d?' · Difícil':' · Fácil':'');
- (E?E.t:[]).forEach((p,i)=>{const x=document.createElement('li');[['b',rk(E.t,i)+'°'],['span',p[0]+(p[2]?' 📱':'')],['em',num(p[1])]].forEach(([t,s],i)=>{const e=document.createElement(t);e.textContent=s;x.append(e);if(!i)carita(x,p[0])});if(p[0]===nombre())x.className='yo';l.append(x)});if(!l.children.length)l.textContent='Todavía no jugó nadie.'}
+ $('fie').hidden=act||(D&&!tiro);$('sal').hidden=!act||(E&&E.r&&to);$('lejos').hidden=act||(D&&!tiro);$('fie').firstChild.textContent=tur&&tur.r?'Otra vez con el botón rojo':'Jugar con el botón rojo';
+ vivo();const l=$('tl');l.textContent='';$('tt').textContent=D?'Desempate':'Los mejores'+(E?E.d?' · Difícil':' · Fácil':'');
+ (D?D.g:E?E.t:[]).forEach((p,i)=>{const x=document.createElement('li');[['b',D?'':rk(E.t,i)+'°'],['span',p[0]+(p[2]?' 📱':'')],['em',p[1]===null?'…':num(p[1])]].forEach(([t,s],i)=>{const e=document.createElement(t);e.textContent=s;x.append(e);if(!i)carita(x,p[0])});if(p[0]===nombre())x.className='yo';l.append(x)});if(!l.children.length)l.textContent='Todavía no jugó nadie.'}
 // Pantalla en vivo: lo mismo que se ve en la fiesta
 let caras={},vt=0,ped=0,vraf=0;
 function carita(o,n){let x;const f=caras[n]||(n===nombre()&&yo.f);if(f){x=document.createElement('img');x.src=f;x.alt=''}else{x=document.createElement('span');x.textContent=(n||'?')[0]}x.className='cara';o.append(x)}
@@ -183,13 +181,13 @@ function insistir(){if(!yo||!R.vivos())return;if(tur&&!tur.r&&E&&!E.q.some(x=>x.
 // Juego a distancia
 let est='',t0=0,ult=0,dif=false,uk='';
 $('lejos').onclick=()=>{$('lej').hidden=false;despierto();cero()};$('vol').onclick=()=>{est='';$('lej').hidden=true;pintar()};
-function cero(){est='listo';dif=!!(E&&E.d);$('num').setAttribute('class','');dig($('num'),0);$('rojo').textContent='TOCÁ';$('lm').textContent='¿Lo clavás en 10:00?';$('ls').textContent=dif?'Modo difícil: a los 5 segundos se esconden los números.':'Tocá el botón para arrancar y otra vez para frenar.'}
+function cero(){est='listo';dif=!!(E&&E.d);$('num').setAttribute('class','');dig($('num'),0);$('rojo').textContent='TOCÁ';$('lm').textContent='¿Lo clavás en 10:00?';$('ls').textContent=E&&E.D?'Desempate: tenés un solo tiro.'+(dif?' A los 5 segundos se esconden los números.':''):dif?'Modo difícil: a los 5 segundos se esconden los números.':'Tocá el botón para arrancar y otra vez para frenar.'}
 $('rojo').addEventListener('pointerdown',e=>{e.preventDefault();toque(e.timeStamp)});$('rojo').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();toque(e.timeStamp)}});$('lej').addEventListener('contextmenu',e=>e.preventDefault());
 function toque(t){if(t-ult<(est==='fin'?900:250))return;ult=t;if(est==='listo'){est='corre';t0=t;$('rojo').textContent='FRENÁ';$('lm').textContent='';$('ls').textContent='';son(880,.1);requestAnimationFrame(tic)}
  else if(est==='corre'){est='fin';const c=cent(t-t0,E&&E.v),d=c-1000,a=Math.abs(d);$('num').setAttribute('class',d?'':'gan');dig($('num'),c);$('rojo').textContent='OTRA VEZ';$('lm').textContent=!d?'¡GANASTE! ¡10 CLAVADO!':a<=10?'¡Uuuh, casi!':d<0?'Te apuraste':'Te pasaste';$('ls').textContent='Mandando tu tiempo a la fiesta…';if(d)son(a<=10?440:180,.4);else{fpro=Date.now();fest(nombre(),'¡Lo clavaste! Te están viendo en la fiesta.',true)}
   uk=azar();const p={a:'lejos',k:uk,n:nombre(),c,d:dif};pend.push(p);pend=pend.slice(-20);guar('pend',pend);R.mandar('p',p);mandarFoto();const k=uk;setTimeout(()=>{if(k===uk&&est==='fin'&&pend.some(x=>x.k===k))$('ls').textContent='La pantalla de la fiesta no contesta. Guardé tu tiempo y lo mando cuando se prenda.'},7000)}
  else cero()}
-function puesto(r){if(est==='fin')$('ls').textContent='Ya salió en la pantalla de la fiesta. Puesto '+r.p+'°. Tu mejor tiempo: '+num(r.m)+'.'}
+function puesto(r){if(est==='fin'&&(r.z||r.x)){$('ls').textContent=r.z?'¡Listo! Tu tiro ya salió en la pantalla de la fiesta.':'Hay un desempate en juego: este tiro no cuenta.';$('rojo').hidden=true;setTimeout(()=>{$('rojo').hidden=false;est='';$('lej').hidden=true;pintar()},3500);return}if(est==='fin')$('ls').textContent='Ya salió en la pantalla de la fiesta. Puesto '+r.p+'°. Tu mejor tiempo: '+num(r.m)+'.'}
 function tic(){if(est!=='corre')return;const c=cent(performance.now()-t0,E&&E.v);if(c>=3000||performance.now()-t0>60000)return cero();if(dif&&c>=500){$('num').setAttribute('class','tap');dig($('num'),-1);$('lm').textContent='¡Contá de memoria!'}else dig($('num'),c);requestAnimationFrame(tic)}
 if(!/^[\w-]{8,}$/.test(sala||'')||!/^[\w-]{22}$/.test(clave||''))$('mal').hidden=false;
 else{R=red(sala,clave,'e',llega,(v,n)=>{if(n)R.mandar('p',{a:'hola'}).then(insistir);pintar()});
