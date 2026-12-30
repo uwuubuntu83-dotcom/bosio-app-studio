@@ -44,7 +44,7 @@ button:focus-visible,input:focus-visible,.bot:focus-within{outline:4px solid #6b
 <div id="lej" hidden><button id="vol" class="chi">Volver</button><div><div id="num">00:00</div><p id="lm" role="status"></p><p id="ls"></p></div><button id="rojo">TOCÁ</button></div>
 <script>
 // Conexión: MQTT 3.1.1 mínimo sobre WebSocket, a varios servidores públicos a la vez. Todo viaja cifrado (AES-GCM).
-const SERV=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const SERV=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),azar=()=>[...crypto.getRandomValues(new Uint8Array(9))].map(x=>x.toString(36).padStart(2,'0')).join('');
 function red(sala,clave,escucho,alLlegar,alCambiar){
  const te=new TextEncoder(),td=new TextDecoder(),base='reto2027/'+sala+'/',L=[];
