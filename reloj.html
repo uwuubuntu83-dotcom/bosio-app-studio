@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible,.bot:focus-within{outline:4px solid #6b
 .s{fill:none}.s.on{fill:#00ff3c;stroke:#00ff3c;stroke-width:5;stroke-linejoin:round}.tap .s.on{fill:#ff4d4d;stroke:#ff4d4d}.gan .s.on{fill:#ffe100;stroke:#ffe100}
 #vq{display:flex;align-items:center;justify-content:center;gap:10px;font-size:25px;font-weight:800;line-height:1.12;min-height:58px}#vq .cara{width:56px;height:56px;font-size:24px}#vs{color:#e6e3ff;font-size:16px}#vr{color:#ffd873;font-weight:700}#vf{color:#9fe8ff;font-weight:700;font-size:16px}#vw,#vc{font-weight:700;font-size:15px}#viv p:empty{display:none}
 #gra{width:auto;font-size:14px;padding:7px 14px}
-#tab li{align-items:center}#tab li .cara{flex:none;width:34px;height:34px;font-size:15px;border-width:2px}#tab li:nth-child(1){color:#ffe100}#tab li:nth-child(2){color:#dfe6ee}#tab li:nth-child(3){color:#ffb070}#tab li.yo:nth-child(n){background:#fff;color:#160a3a;border-radius:8px;padding:8px 6px}#tab li.yo em{color:#006b1b}
+#mis{background:rgba(0,0,0,.6);border-radius:16px;padding:12px 14px}#mis h2{margin:0;font-size:18px;color:#ffd873}#mis p{margin:6px 0 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#mm{color:#4dff78;font-weight:700}#tab li{align-items:center}#tab li .cara{flex:none;width:34px;height:34px;font-size:15px;border-width:2px}#tab li:nth-child(1){color:#ffe100}#tab li:nth-child(2){color:#dfe6ee}#tab li:nth-child(3){color:#ffb070}#tab li.yo:nth-child(n){background:#fff;color:#160a3a;border-radius:8px;padding:8px 6px}#tab li.yo em{color:#006b1b}
 body.tv{padding:8px 12px}body.tv main{max-width:none}body.tv #men>:not(#viv):not(#tab):not(#avi.toca){display:none!important}
 @media(orientation:landscape){body.tv #men{display:grid!important;grid-template-columns:1fr 30vw;gap:14px!important;align-items:start}body.tv #avi{grid-column:1/-1;padding:8px}body.tv #vt{font-size:min(3.4vw,24px)}body.tv .caja{width:min(100%,112vh);padding:10px}body.tv #vq{font-size:min(3.2vw,24px);min-height:0}body.tv #vq .cara{width:38px;height:38px}body.tv #viv{gap:3px}body.tv #tab{max-height:calc(100dvh - 16px);overflow:auto;font-size:14px;padding:8px 10px}body.tv #tab li{padding:4px 0}body.tv #tab li .cara{width:26px;height:26px}}
 #fest{position:fixed;inset:0;z-index:7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px 16px;background:radial-gradient(circle at 50% 40%,#a81e5b 0,#5b1470 50%,#160a3a 100%)}#fest h2{position:relative;margin:0;font:700 min(12vw,17vh,74px)/1 Georgia,serif;color:#ffe100;text-shadow:0 0 26px rgba(255,200,0,.8),0 4px 8px #000;animation:salta .8s ease-in-out infinite alternate}
@@ -61,6 +61,7 @@ body.tv{padding:8px 12px}body.tv main{max-width:none}body.tv #men>:not(#viv):not
 <button id="lejos" class="dos">Jugar con mi celular<small>Me anoto en la fila, esté donde esté</small></button>
 <button id="sal" class="chi" hidden>Salir de la fila</button>
 <p id="con"></p>
+<div id="mis" hidden><h2>Mis tiempos</h2><p id="mt"></p><p id="mm"></p></div>
 <div id="tab"><h2 id="tt">Los mejores</h2><ol id="tl"></ol></div>
 <button id="res" class="dos">Compartir los resultados<small>Todos los que jugaron, por WhatsApp</small></button>
 <button id="inv" class="chi">Pasarle el juego a un familiar</button>
@@ -124,7 +125,7 @@ function aviso(c,b,s){const a=$('avi');a.hidden=!b;a.className=c||'';a.children[
 function pintar(){if(!yo||$('men').hidden)return;$('yo').textContent=nombre();cara('cm',yo.f,yo.n);
  const on=enL()&&R.vivos();$('con').textContent=on?'Conectado con la pantalla. Se actualiza sola.':R.vivos()?'La pantalla de la fiesta está apagada o sin internet. Sigo buscando…':'Conectando…';
  let act=false,to=false;
- if(tur){const r=tur.r;if(r){if(r.x===3)aviso('','Hay desempate','Cuando termine podés volver a jugar.');else if(r.z)aviso('','Desempate: hiciste '+num(r.c),'Esperá a que tiren los demás.');else if(r.x)aviso('','Se te pasó el turno','Anotate de nuevo cuando quieras.');else aviso(r.c===1000?'gano':'',r.c===1000?'¡10 CLAVADO!':'Hiciste '+num(r.c),'Puesto '+r.p+'°. Tu mejor tiempo: '+num(r.m)+'.')}
+ if(tur){const r=tur.r;if(r){if(r.x===3)aviso('','Hay desempate','Cuando termine podés volver a jugar.');else if(r.z)aviso('','Desempate: hiciste '+num(r.c),'Esperá a que tiren los demás.');else if(r.x)aviso('','Se te pasó el turno','Anotate de nuevo cuando quieras.');else aviso(r.c===1000?'gano':'',r.c===1000?'¡10 CLAVADO!':'Hiciste '+num(r.c),'Puesto '+r.p+'°. Tu mejor marca: '+num(r.m)+'.')}
   else{act=true;const i=E?E.q.findIndex(x=>x.k===tur.k):-1;
    if(E&&E.c&&E.c.k===tur.k){to=true;aviso('toca',E.r?'¡DALE!':'¡TE TOCA!',E.r?'Frenalo justo en 10:00':tur.m?'Jugá acá, en tu celu.':'Andá al botón rojo. Te espera unos segundos.')}
    else if(i>=0){aviso('',i?'Sos el '+(i+1)+'° en la fila':'¡Sos el próximo!',(i?'Antes: '+E.q[i-1].n+'. ':tur.m?'Preparate. ':'Acercate al botón. ')+'Dejá esta pantalla abierta, te avisa sola.')}
@@ -132,11 +133,12 @@ function pintar(){if(!yo||$('men').hidden)return;$('yo').textContent=nombre();ca
  else aviso();
  const D=E&&E.D,md=D&&D.g.find(x=>x[0]===nombre()),tiro=md&&md[1]===null;if(D&&!act){if(tiro){aviso('toca','¡DESEMPATE!','Empataste. Tenés un solo tiro: elegí botón rojo o celular.');if(ulk!=='d'+D.r+E.t.length){ulk='d'+D.r+E.t.length;try{navigator.vibrate&&navigator.vibrate([300,120,300,120,500])}catch(e){}[784,1047,1319].forEach((f,i)=>son(f,.25,i*.2))}}else if(md)aviso('','Desempate: hiciste '+num(md[1]),'Esperá a que tiren los demás.');else aviso('','Hay desempate','Juegan: '+D.g.map(x=>x[0]).join(', ')+'.')}
  if(E&&E.z){const i=E.t.findIndex(p=>p[0]===nombre());aviso('gano','Resultado final',(i>=0?'Saliste '+rk(E.t,i)+'° con '+num(E.t[i][1])+'. ':'')+(E.t[0]?'Ganó '+E.t[0][0]+'.':''))}
+ const mio=E&&E.t.find(p=>p[0]===nombre()),hs=mio&&mio[4]||[];$('mis').hidden=!hs.length;if(hs.length){$('mt').textContent=hs.slice(-12).map(num).join('  ·  ');$('mm').textContent='Mejor marca: '+num(hs.reduce((a,x)=>Math.abs(x-1000)<Math.abs(a-1000)?x:a))+(hs.length>1?'. En la tabla va la última: '+num(mio[1]):'')}
  $('res').hidden=!E||!(E.t.length+(E.o||[]).length);
  if(to&&ulk!==tur.k){ulk=tur.k;try{navigator.vibrate&&navigator.vibrate([300,120,300,120,500])}catch(e){}[784,1047,1319].forEach((f,i)=>son(f,.25,i*.2))}
  if(to&&tur.m&&!E.r&&est===''&&on&&!E.f){$('fest').hidden||cerrarFest();$('lej').hidden=false;despierto();cero()}else if(est==='listo'&&(!to||!tur.m))cerrarL();
  $('fie').hidden=act||(D&&!tiro);$('sal').hidden=!act||(E&&E.r&&to);$('lejos').hidden=act||(D&&!tiro);$('fie').firstChild.textContent=tur&&tur.r?'Otra vez con el botón rojo':'Jugar con el botón rojo';$('lejos').firstChild.textContent=tur&&tur.r?'Otra vez con mi celular':'Jugar con mi celular';
- vivo();const l=$('tl');l.textContent='';$('tt').textContent=D?'Desempate':'Los mejores'+(E?E.d?' · Difícil':' · Fácil':'');
+ vivo();const l=$('tl');l.textContent='';$('tt').textContent=D?'Desempate':'La tabla'+(E?E.d?' · Difícil':' · Fácil':'');
  (D?D.g:E?E.t:[]).forEach((p,i)=>{const x=document.createElement('li');[['b',D?'':rk(E.t,i)+'°'],['span',p[0]+(p[2]?' 📱':'')],['em',p[1]===null?'…':num(p[1])]].forEach(([t,s],i)=>{const e=document.createElement(t);e.textContent=s;x.append(e);if(!i)carita(x,p[0])});if(p[0]===nombre())x.className='yo';l.append(x)});if(!l.children.length)l.textContent='Todavía no jugó nadie.'}
 // Pantalla en vivo: lo mismo que se ve en la fiesta
 let caras={},vt=0,ped=0,vraf=0;
@@ -190,7 +192,7 @@ $('rojo').addEventListener('pointerdown',e=>{e.preventDefault();toque(e.timeStam
 function toque(t){if(t-ult<(est==='fin'?900:250))return;ult=t;if(est==='listo'){est='corre';t0=t;$('vol').hidden=true;R.mandar('p',{a:'arranca',k:tur.k,n:nombre(),e:0});$('rojo').textContent='FRENÁ';$('lm').textContent='';$('ls').textContent='';son(880,.1);requestAnimationFrame(tic)}
  else if(est==='corre'){est='fin';const c=cent(t-t0,E&&E.v),d=c-1000,a=Math.abs(d);$('num').setAttribute('class',d?'':'gan');dig($('num'),c);$('rojo').hidden=true;$('lm').textContent=!d?'¡GANASTE! ¡10 CLAVADO!':a<=10?'¡Uuuh, casi!':d<0?'Te apuraste':'Te pasaste';$('ls').textContent='Mandando tu tiempo…';if(d)son(a<=10?440:180,.4);else{fpro=Date.now();fest(nombre(),'¡Lo clavaste! Te están viendo en la fiesta.',true)}
   uk=tur.k;const p={a:'frena',k:uk,n:nombre(),c};pend=[p];guar('pend',pend);R.mandar('p',p);const k=uk;setTimeout(()=>{if(k===uk&&est==='fin'&&pend.some(x=>x.k===k)){$('ls').textContent='La pantalla de la fiesta no contesta. Sigo mandando tu tiempo.';$('vol').hidden=false}},7000)}}
-function puesto(r){if(est!=='fin')return;$('ls').textContent=r.x?'Se pasó tu turno: este tiempo no cuenta.':r.z?'¡Listo! Esperá a que tiren los demás.':'Puesto '+r.p+'°. Tu mejor tiempo: '+num(r.m)+'.';setTimeout(()=>{cerrarL();pintar()},4500)}
+function puesto(r){if(est!=='fin')return;$('ls').textContent=r.x?'Se pasó tu turno: este tiempo no cuenta.':r.z?'¡Listo! Esperá a que tiren los demás.':'Puesto '+r.p+'°. Tu mejor marca: '+num(r.m)+'.';setTimeout(()=>{cerrarL();pintar()},4500)}
 function tic(){if(est!=='corre')return;const c=cent(performance.now()-t0,E&&E.v);if(performance.now()-t0>30000){cerrarL();return pintar()}if(dif&&c>=500){$('num').setAttribute('class','tap');dig($('num'),-1);$('lm').textContent='¡Contá de memoria!'}else dig($('num'),c);requestAnimationFrame(tic)}
 if(!/^[\w-]{8,}$/.test(sala||'')||!/^[\w-]{22}$/.test(clave||''))$('mal').hidden=false;
 else{R=red(sala,clave,'e',llega,(v,n)=>{if(n)R.mandar('p',{a:'hola'}).then(insistir);pintar()});
