@@ -240,7 +240,7 @@ function red(sala,clave,escucho,alLlegar,alCambiar){
  setInterval(()=>L.forEach(mirar),15000);
  return{mandar,revisar,vivos}}
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
-const CAT={gen:'Interés general',pol:'Política',rel:'Religión',mus:'Música',art:'Arte y literatura',his:'Historia',dep:'Deportes',cin:'Cine y tele',com:'Comida',cie:'Ciencia',tec:'Tecnología',bio:'Biología y naturaleza',fis:'Física',geo:'Geografía',mat:'Matemática',ref:'Refranes y dichos'},NIV=['Mezclado','Fácil','Intermedio','Difícil','Muy difícil'],COL={Azul:'#1f6fff',Naranja:'#f07800',Verde:'#12924a',Rojo:'#d92b2b',Violeta:'#8a3ffc',Rosa:'#e0348f',Celeste:'#0a93b8',Dorado:'#b98900'};
+const CAT={gen:'Interés general',pol:'Política',rel:'Religión',mus:'Música',art:'Arte y literatura',his:'Historia',dep:'Deportes',cin:'Cine y tele',com:'Comida',cie:'Ciencia',tec:'Tecnología',bio:'Biología y naturaleza',fis:'Física',geo:'Geografía',mat:'Matemática',ref:'Refranes y dichos',bib:'Biblia'},NIV=['Mezclado','Fácil','Intermedio','Difícil','Muy difícil'],COL={Azul:'#1f6fff',Naranja:'#f07800',Verde:'#12924a',Rojo:'#d92b2b',Violeta:'#8a3ffc',Rosa:'#e0348f',Celeste:'#0a93b8',Dorado:'#b98900'};
 const LOC=!!window.LOCAL,LT='ABCDEFGHIJLMNÑOPQRSTUVXYZ',idn=()=>Math.random().toString(36).slice(2,11);let E=null,R=null,viv=0,cola=[],ord=null,vis=0,tv=0,ul={},mini={},tama=1;
 try{mini=JSON.parse(localStorage.getItem('rm-mini'))||{}}catch(e){}
 const reloj=t=>{t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
